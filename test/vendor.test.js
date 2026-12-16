@@ -21,12 +21,14 @@ test('a pinned copy detects drift and profile changes remove only managed files'
 	for (const profile of ['editor', 'pathview', 'landing']) {
 		vendor(profile);
 		vendor(profile, '--check');
-		for (const file of ['DialogShell.svelte', 'ContextMenu.svelte', 'ConfirmationModal.svelte', 'confirmation.ts', 'dialogs.css', 'overlay.ts']) {
+		assert.ok(existsSync(join(target, 'controls.css')));
+		for (const file of ['editor.css', 'FormField.svelte', 'DialogShell.svelte', 'ContextMenu.svelte', 'ConfirmationModal.svelte', 'confirmation.ts', 'dialogs.css', 'overlay.ts']) {
 			assert.equal(existsSync(join(target, file)), profile !== 'landing', profile + '/' + file);
 		}
 	}
 	vendor('design');
 	vendor('design', '--check');
+	assert.ok(!existsSync(join(target, 'controls.css')));
 	assert.ok(!existsSync(join(target, 'CodeBlock.svelte')));
 	assert.ok(!existsSync(join(target, 'LICENSE-AGPL')));
 	writeFileSync(join(target, 'local.css'), '');

@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('.', import.meta.url));
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 const design = ['LICENSE-MIT', 'tokens.css', 'navigation.css', 'theme.ts'];
-const controls = [...design, 'Icon.svelte', 'Tooltip.svelte'];
-const editor = [...controls, 'dialogs.css', 'overlay.ts', 'DialogShell.svelte', 'ContextMenu.svelte', 'ConfirmationModal.svelte', 'confirmation.ts'];
+const controls = [...design, 'Icon.svelte', 'Tooltip.svelte', 'controls.css'];
+const editor = [...controls, 'editor.css', 'FormField.svelte', 'dialogs.css', 'overlay.ts', 'DialogShell.svelte', 'ContextMenu.svelte', 'ConfirmationModal.svelte', 'confirmation.ts'];
 const landing = [...controls, 'Header.svelte', 'Footer.svelte', 'Sidebar.svelte', 'Drawer.svelte', 'themeStore.ts', 'ActionLinks.svelte', 'CopyButton.svelte', 'InstallCard.svelte', 'content.css'];
 const site = [...landing, 'LICENSE-AGPL', 'site.css', 'CodeBlock.svelte', 'codemirror.ts'];
 const profiles = {
