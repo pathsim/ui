@@ -16,8 +16,8 @@ Commit the resulting directory with the site. Its `vendor.json` records the sour
 | Profile | Contents |
 | --- | --- |
 | `design` | CSS tokens, navigation and the framework-independent theme controller |
-| `editor` | Design files, icons, tooltips, form fields, editor styles, dialogs, confirmation store and context menu |
-| `pathview` | Editor files and docstring formatting |
+| `editor` | Design files, icons, tooltips, theme toggle, color picker, form fields, resizable panels, split pane, dialogs, confirmation store and context menu |
+| `pathview` | Editor files with docstring formatting in place of the split pane |
 | `landing` | Design files, icons, tooltips, header, footer, grouped sidebar, mobile drawer, quick links, installation card, copy button, content styles and theme store |
 | `site` | Landing files, site styles and Python code blocks |
 | `docs` | Site files and docstring formatting |
@@ -37,6 +37,10 @@ A `FormField` connects its label and optional help to a native input. The consum
     {/snippet}
 </FormField>
 ```
+
+Use `ThemeToggle` with the application's theme store. The color picker takes the brand color as `defaultColor` and returns `undefined` on reset. Escape closes the picker and returns focus to the trigger.
+
+Panel edges and split panes use `ResizeHandle`. Drag a handle or focus it and use the arrow keys. Shift increases the step to ten pixels. Home and End select the minimum and maximum size.
 
 ## Licenses
 
