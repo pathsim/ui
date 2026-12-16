@@ -156,6 +156,7 @@ button.install-card {
 }
 
 .table-wrap {
+	position: relative;
 	max-width: 100%;
 	overflow-x: auto;
 }
@@ -230,7 +231,12 @@ button.install-card {
 }
 
 @media print {
-	.table-wrap { overflow: visible; }
+	.table-wrap {
+		overflow: visible;
+		font-size: var(--font-xs);
+		line-height: 1.4;
+	}
+	.table-wrap :where(th, td) { padding: var(--space-xs); }
 	.table-wrap table { overflow-wrap: anywhere; }
 	.param-list > dt { break-after: avoid; }
 	.param-list > dd { break-inside: avoid; }
