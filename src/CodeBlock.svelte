@@ -5,8 +5,7 @@
 	 * For executable code, use NotebookCell which wraps this component
 	 */
 	import { onMount, onDestroy } from 'svelte';
-	import Icon from './Icon.svelte';
-	import { tooltip } from './Tooltip.svelte';
+	import CopyButton from './CopyButton.svelte';
 	import {
 		loadCodeMirrorModules,
 		createEditorExtensions,
@@ -14,7 +13,6 @@
 		type CodeMirrorModules
 	} from './codemirror';
 	import { theme } from './themeStore';
-	import { copyToClipboard as copy } from './clipboard';
 
 	interface Props {
 		/** The code to display */
@@ -44,7 +42,6 @@
 	}: Props = $props();
 
 	// State
-	let copied = $state(false);
 	let editorContainer = $state<HTMLDivElement | undefined>(undefined);
 	let editorView: import('@codemirror/view').EditorView | null = null;
 	let cmModules: CodeMirrorModules | null = null;
@@ -53,10 +50,6 @@
 
 	// Track current code (IIFE to capture initial value without reactive warning)
 	let currentCode = $state((() => code)());
-
-	function handleCopy() {
-		copy(getCurrentCode(), () => (copied = true), () => (copied = false));
-	}
 
 	/** Get current code from editor */
 	export function getCurrentCode(): string {
@@ -159,9 +152,7 @@
 			{#if headerActions}
 				{@render headerActions()}
 			{/if}
-			<button class="icon-btn" class:copied aria-label="Copy code" onclick={handleCopy} use:tooltip={copied ? 'Copied!' : 'Copy'}>
-				<Icon name={copied ? 'check' : 'copy'} size={14} />
-			</button>
+			<CopyButton read={getCurrentCode} />
 		</div>
 	</div>
 	<div class="panel-body" bind:this={editorContainer}>

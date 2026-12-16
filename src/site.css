@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 @import './tokens.css';
 @import './navigation.css';
+@import './content.css';
 
 /* Reset */
 *,
@@ -135,10 +136,6 @@ button.ghost:hover {
 	color: var(--text);
 }
 
-.icon-btn.copied {
-	color: var(--accent);
-}
-
 /* Header actions - inline buttons */
 .header-actions {
 	display: flex;
@@ -149,55 +146,6 @@ button.ghost:hover {
 .header-actions .icon-btn {
 	width: 24px;
 	height: 24px;
-}
-
-/* Action card link - vertical icon + label style */
-.action-card {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 6px;
-	padding: 6px 12px;
-	min-width: 56px;
-	background: transparent;
-	border: none;
-	border-radius: var(--radius-md);
-	color: var(--text-muted);
-	text-decoration: none;
-}
-
-.action-card svg {
-	color: var(--accent);
-	transition: transform 0.15s ease;
-}
-
-.action-card:hover svg {
-	transform: scale(1.2);
-}
-
-.action-card:hover {
-	color: var(--text-muted);
-	text-decoration: none;
-}
-
-.action-card .action-label {
-	font-size: var(--font-base);
-	font-weight: 500;
-}
-
-/* Panel header - light header for cards/panels */
-.panel-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: var(--space-sm) var(--space-lg);
-	background: var(--surface-raised);
-	border-bottom: 1px solid var(--border);
-	font-size: var(--font-base);
-	font-weight: 600;
-	color: var(--text-muted);
-	text-transform: uppercase;
-	letter-spacing: 0.5px;
 }
 
 /* Panel body - dark body for cards/panels */
@@ -373,28 +321,6 @@ input::placeholder {
 	border: none;
 	padding: 0;
 	font-size: var(--font-base);
-}
-
-/* Code panel - for CodeMirror blocks */
-.code-panel {
-	display: flex;
-	flex-direction: column;
-	border: 1px solid var(--border);
-	border-radius: var(--radius-md);
-	overflow: hidden;
-}
-
-.code-panel .panel-header {
-	padding: var(--space-xs) var(--space-md);
-}
-
-.code-panel .panel-header .icon-btn {
-	width: 24px;
-	height: 24px;
-}
-
-.code-panel .panel-header .icon-btn.copied {
-	color: var(--accent);
 }
 
 .code-panel .panel-body {

@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: MIT */
+.action-card {
+	display: inline-grid;
+	justify-items: center;
+	align-content: start;
+	gap: var(--space-sm);
+	padding: var(--space-sm) var(--space-md);
+	border-radius: var(--radius-md);
+	font-size: var(--font-base);
+	font-weight: 500;
+	color: var(--text-muted);
+	text-decoration: none;
+}
+
+.action-card svg { color: var(--accent); }
+.action-card:is(:hover, :focus-visible) {
+	color: var(--text);
+	background: var(--surface-hover);
+	text-decoration: none;
+}
+
+.section-heading, .panel-header {
+	color: var(--text-muted);
+	font-size: var(--font-base);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.panel-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--space-sm);
+	padding: var(--space-sm) var(--space-lg);
+	background: var(--surface-raised);
+	border-bottom: 1px solid var(--border);
+}
+
+.code-panel {
+	min-width: 0;
+	overflow: hidden;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+}
+
+.code-panel .panel-header { padding: var(--space-xs) var(--space-md); }
+.code-panel .panel-header .icon-btn {
+	height: var(--icon-xl);
+	width: var(--icon-xl);
+}
+
+.icon-btn.copied { color: var(--link); }

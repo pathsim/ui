@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 const design = ['LICENSE-MIT', 'tokens.css', 'navigation.css', 'theme.ts'];
 const editor = [...design, 'Icon.svelte', 'Tooltip.svelte'];
-const landing = [...editor, 'Header.svelte', 'themeStore.ts'];
+const landing = [...editor, 'Header.svelte', 'themeStore.ts', 'ActionLinks.svelte', 'CopyButton.svelte', 'content.css'];
 const site = [...landing, 'LICENSE-AGPL', 'site.css', 'CodeBlock.svelte', 'clipboard.ts', 'codemirror.ts'];
 const profiles = {
 	design, editor, landing, site,
