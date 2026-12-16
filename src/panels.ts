@@ -31,6 +31,7 @@ export function bottomPanels(
 	const upper = Math.min(plotHeight, maxHeight);
 	const offset = stacked ? lower + PANEL_GAP : 0;
 	const occupied = Math.max(lower, offset + upper);
+	const clearance = occupied ? occupied + PANEL_GAP : 0;
 	const limits = split ? { minWidth: MIN_BOTTOM_WIDTH, maxWidth } : {};
 
 	return {
@@ -45,7 +46,11 @@ export function bottomPanels(
 			position: split ? 'bottom-right' as const : 'bottom' as const,
 			width: split ? totalWidth - left : undefined
 		},
-		leftOffset: split ? lower + PANEL_GAP : occupied ? occupied + PANEL_GAP : 0,
-		rightOffset: split ? upper + PANEL_GAP : occupied ? occupied + PANEL_GAP : 0
+		clearance,
+		// A wide side panel can extend over both bottom panels.
+		sideClearance(onLeft: boolean, panelWidth: number) {
+			if (!split || panelWidth > (onLeft ? left : totalWidth - left)) return clearance;
+			return (onLeft ? lower : upper) + PANEL_GAP;
+		}
 	};
 }

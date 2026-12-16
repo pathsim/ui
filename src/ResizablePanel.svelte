@@ -6,7 +6,7 @@
 	import type { Snippet } from 'svelte';
 	import Icon from './Icon.svelte';
 	import ResizeHandle from './ResizeHandle.svelte';
-	import { MIN_PANEL_HEIGHT, NAV_HEIGHT, PANEL_GAP, PANEL_TOGGLES_WIDTH, clamp } from './panels';
+	import { MIN_PANEL_HEIGHT, NAV_HEIGHT, PANEL_GAP, PANEL_TOGGLES_WIDTH, clamp, type bottomPanels } from './panels';
 
 	interface Props {
 		position: 'left' | 'right' | 'bottom' | 'bottom-left' | 'bottom-right';
@@ -17,6 +17,7 @@
 		maxWidth?: number;
 		maxHeight?: number;
 		bottomOffset?: number;
+		bottom?: ReturnType<typeof bottomPanels>;
 		onWidthChange?: (width: number) => void;
 		onHeightChange?: (height: number) => void;
 		onInteract: () => void;
@@ -33,7 +34,7 @@
 
 	let {
 		position, title, width, height, minWidth = 0, maxWidth, maxHeight,
-		bottomOffset = 0, onWidthChange, onHeightChange, onInteract, onClose,
+		bottomOffset = 0, bottom, onWidthChange, onHeightChange, onInteract, onClose,
 		header, actions, toolbar, footer, children, rightColumn,
 		rightColumnActive = true, rightColumnWidth = 0
 	}: Props = $props();
@@ -47,7 +48,7 @@
 		(baseWidth ?? 0) + rightColumnWidth <= usableWidth);
 	const panelWidth = $derived(baseWidth === undefined ? undefined : baseWidth + (showRightColumn ? rightColumnWidth : 0));
 	const heightLimit = $derived(maxHeight ?? Math.max(0,
-		(innerHeight.current ?? Infinity) - NAV_HEIGHT - PANEL_GAP - bottomOffset));
+		(innerHeight.current ?? Infinity) - NAV_HEIGHT - PANEL_GAP - (bottom?.sideClearance(left, panelWidth ?? 0) ?? 0)));
 
 	// Side panels follow their content until the user drags the lower edge.
 	let measuredHeight = $state(0);

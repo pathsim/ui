@@ -12,9 +12,18 @@ test('adjacent bottom panels share all available width and preserve both minima'
 			assert.ok(layout.console.width >= MIN_BOTTOM_WIDTH);
 			assert.ok(layout.plot.width >= MIN_BOTTOM_WIDTH);
 			assert.equal(layout.console.width + layout.plot.width + PANEL_TOGGLES_WIDTH + 3 * PANEL_GAP, width);
-			assert.equal(layout.leftOffset, 240 + PANEL_GAP);
-			assert.equal(layout.rightOffset, 320 + PANEL_GAP);
+			assert.equal(layout.sideClearance(true, MIN_BOTTOM_WIDTH), 240 + PANEL_GAP);
+			assert.equal(layout.sideClearance(false, MIN_BOTTOM_WIDTH), 320 + PANEL_GAP);
 		}
+	}
+});
+
+test('side panels that cross the split clear the taller panel on either side', () => {
+	for (const onLeft of [true, false]) {
+		const heights = onLeft ? [150, 280] : [280, 150];
+		const layout = bottomPanels(1280, 800, onLeft ? 0 : 1, ...heights, true);
+		assert.equal(layout.sideClearance(onLeft, MIN_BOTTOM_WIDTH), 150 + PANEL_GAP);
+		assert.equal(layout.sideClearance(onLeft, MIN_BOTTOM_WIDTH + 1), 280 + PANEL_GAP);
 	}
 });
 
@@ -25,9 +34,9 @@ test('narrow panels stack without covering one another, the toolbar or the side 
 		assert.equal(layout.plot.width, undefined);
 		assert.equal(layout.plot.bottomOffset, layout.console.height + PANEL_GAP);
 		assert.ok(layout.console.height > 0 && layout.plot.height > 0);
-		assert.equal(layout.leftOffset, layout.rightOffset);
-		assert.equal(layout.leftOffset, layout.plot.bottomOffset + layout.plot.height + PANEL_GAP);
-		assert.ok(layout.leftOffset + NAV_HEIGHT + PANEL_GAP < height);
+		assert.equal(layout.sideClearance(true, MIN_BOTTOM_WIDTH), layout.sideClearance(false, MIN_BOTTOM_WIDTH));
+		assert.equal(layout.sideClearance(true, MIN_BOTTOM_WIDTH), layout.plot.bottomOffset + layout.plot.height + PANEL_GAP);
+		assert.ok(layout.sideClearance(true, MIN_BOTTOM_WIDTH) + NAV_HEIGHT + PANEL_GAP < height);
 	}
 });
 
@@ -38,7 +47,7 @@ test('a single panel spans the workspace and hidden panels reserve no space', ()
 		assert.equal(layout.plot.width, undefined);
 		assert.equal(layout.plot.bottomOffset, 0);
 		const occupied = Math.max(...heights);
-		assert.equal(layout.leftOffset, occupied ? occupied + PANEL_GAP : 0);
-		assert.equal(layout.leftOffset, layout.rightOffset);
+		assert.equal(layout.sideClearance(true, MIN_BOTTOM_WIDTH), occupied ? occupied + PANEL_GAP : 0);
+		assert.equal(layout.sideClearance(true, MIN_BOTTOM_WIDTH), layout.sideClearance(false, MIN_BOTTOM_WIDTH));
 	}
 });
