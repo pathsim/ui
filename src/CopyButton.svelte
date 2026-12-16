@@ -1,10 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
-	import { onDestroy } from 'svelte';
+	import { onDestroy, type Snippet } from 'svelte';
 	import Icon from './Icon.svelte';
 	import { tooltip } from './Tooltip.svelte';
 
-	let { read }: { read: () => string } = $props();
+	let { read, label = 'Copy code', children }: {
+		read: () => string;
+		label?: string;
+		children?: Snippet<[boolean]>;
+	} = $props();
 	let feedback = $state('');
 	let reset: ReturnType<typeof setTimeout>;
 	const feedbackDuration = 2000;
@@ -23,9 +27,13 @@
 	onDestroy(() => clearTimeout(reset));
 </script>
 
-<button type="button" class="icon-btn" class:copied={feedback === 'Copied!'}
-	aria-label="Copy code" use:tooltip={feedback || 'Copy'} onclick={copy}>
-	<Icon name={feedback === 'Copied!' ? 'check' : 'copy'} />
+<button type="button" class={children ? 'install-card tile elevated' : 'icon-btn'} class:copied={feedback === 'Copied!'}
+	aria-label={label} use:tooltip={feedback || 'Copy'} onclick={copy}>
+	{#if children}
+		{@render children(feedback === 'Copied!')}
+	{:else}
+		<Icon name={feedback === 'Copied!' ? 'check' : 'copy'} />
+	{/if}
 	<span aria-live="polite">{feedback}</span>
 </button>
 

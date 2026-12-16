@@ -148,39 +148,6 @@ button.ghost:hover {
 	height: 24px;
 }
 
-/* Form elements */
-input,
-select,
-textarea {
-	background: var(--surface-raised);
-	border: 1px solid var(--border);
-	color: var(--text);
-	padding: var(--space-sm) var(--space-md);
-	border-radius: var(--radius-md);
-	font-family: var(--font-ui);
-	font-size: var(--font-base);
-	transition: all var(--transition-fast);
-}
-
-input:hover,
-select:hover,
-textarea:hover {
-	border-color: var(--border-focus);
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-	outline: none;
-	border-color: var(--accent);
-	box-shadow: 0 0 0 3px var(--accent-bg);
-}
-
-input::placeholder {
-	color: var(--text-muted);
-}
-
-
 /* Panel style */
 .panel {
 	background: var(--surface-raised);
@@ -222,22 +189,9 @@ input::placeholder {
 }
 
 .install-card {
-	display: flex;
-	flex-direction: column;
-	border-radius: var(--radius-lg);
-	border: 1px solid var(--border);
-	overflow: hidden;
-	background: transparent;
 	padding: 0;
 	text-align: left;
 	cursor: pointer;
-	transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.install-card:hover {
-	background: transparent;
-	border-color: var(--accent);
-	box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .install-card .panel-header,

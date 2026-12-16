@@ -8,11 +8,11 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 const design = ['LICENSE-MIT', 'tokens.css', 'navigation.css', 'theme.ts'];
 const editor = [...design, 'Icon.svelte', 'Tooltip.svelte'];
 const landing = [...editor, 'Header.svelte', 'themeStore.ts', 'ActionLinks.svelte', 'CopyButton.svelte', 'content.css'];
-const site = [...landing, 'LICENSE-AGPL', 'site.css', 'CodeBlock.svelte', 'clipboard.ts', 'codemirror.ts'];
+const site = [...landing, 'LICENSE-AGPL', 'site.css', 'CodeBlock.svelte', 'codemirror.ts'];
 const profiles = {
 	design, editor, landing, site,
 	pathview: [...editor, 'docstringHtml.ts'],
-	docs: [...site, 'docstringHtml.ts']
+	docs: [...site, 'clipboard.ts', 'docstringHtml.ts']
 };
 
 const [project, profile, mode] = process.argv.slice(2);

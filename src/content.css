@@ -103,3 +103,23 @@
 	font-size: var(--font-base);
 	line-height: 1.7;
 }
+
+input, select, textarea {
+	min-width: 0;
+	max-width: 100%;
+	border-radius: var(--radius-md);
+	padding: var(--space-sm) var(--space-md);
+	background: var(--surface-raised);
+	color: var(--text);
+	font: var(--font-base) var(--font-ui);
+	border: 1px solid var(--border);
+	transition: border-color var(--transition-fast);
+}
+
+:is(input, select, textarea):hover { border-color: var(--border-focus); }
+:is(input, select, textarea):focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px var(--accent-bg);
+}
+input::placeholder { color: var(--text-muted); }
