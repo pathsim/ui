@@ -148,12 +148,6 @@ button.ghost:hover {
 	height: 24px;
 }
 
-/* Panel body - dark body for cards/panels */
-.panel-body {
-	padding: var(--space-lg);
-	background: var(--surface);
-}
-
 /* Form elements */
 input,
 select,
@@ -209,20 +203,6 @@ input::placeholder {
 	box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
-/* Tile - card variant using panel-header/panel-body */
-.tile {
-	border: 1px solid var(--border);
-	border-radius: var(--radius-lg);
-	overflow: hidden;
-	transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-	scroll-margin-top: var(--space-lg);
-}
-
-.tile:hover {
-	border-color: var(--accent);
-	box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
-}
-
 .placeholder-tile {
 	border-style: dashed;
 	text-align: center;
@@ -232,50 +212,6 @@ input::placeholder {
 .placeholder-tile:hover {
 	border-color: var(--border);
 	box-shadow: none;
-}
-
-/* Elevated modifier - adds subtle shadow to any panel/tile/card */
-.elevated {
-	box-shadow: var(--shadow-md);
-}
-
-/* Tile grid layouts */
-.tile-grid {
-	display: grid;
-	gap: var(--space-lg);
-}
-
-.tile-grid.cols-2 {
-	grid-template-columns: repeat(2, 1fr);
-}
-
-.tile-grid.cols-3 {
-	grid-template-columns: repeat(3, 1fr);
-}
-
-.tile-grid.cols-4 {
-	grid-template-columns: repeat(4, 1fr);
-}
-
-@media (max-width: 900px) {
-	.tile-grid.cols-3,
-	.tile-grid.cols-4 {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
-
-@media (max-width: 600px) {
-	.tile-grid.cols-2,
-	.tile-grid.cols-3,
-	.tile-grid.cols-4 {
-		grid-template-columns: 1fr;
-	}
-}
-
-/* Tile body text */
-.tile-body {
-	color: var(--text-muted);
-	font-size: var(--font-base);
 }
 
 /* Install cards - copyable installation commands */
