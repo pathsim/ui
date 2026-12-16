@@ -238,6 +238,6 @@ button.install-card {
 	}
 	.table-wrap :where(th, td) { padding: var(--space-xs); }
 	.table-wrap table { overflow-wrap: anywhere; }
-	.param-list > dt { break-after: avoid; }
+	/* A break after a grid label applies to its entire row. Keep rows independent. */
 	.param-list > dd { break-inside: avoid; }
 }
