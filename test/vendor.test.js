@@ -27,7 +27,10 @@ test('a pinned copy detects drift and profile changes remove only managed files'
 				assert.ok(existsSync(join(target, path)), profile + '/' + sheet + ' imports ' + path);
 			}
 		}
-		for (const file of ['editor.css', 'FormField.svelte', 'DialogShell.svelte', 'ContextMenu.svelte', 'ConfirmationModal.svelte', 'confirmation.ts', 'dialogs.css', 'overlay.ts']) {
+		assert.ok(existsSync(join(target, 'ThemeToggle.svelte')));
+		assert.equal(existsSync(join(target, 'SplitPane.svelte')), profile === 'editor');
+		for (const file of ['ColorPicker.svelte', 'panels.ts', 'ResizeHandle.svelte', 'ResizablePanel.svelte',
+			'editor.css', 'FormField.svelte', 'DialogShell.svelte', 'ContextMenu.svelte', 'ConfirmationModal.svelte', 'confirmation.ts', 'dialogs.css', 'overlay.ts']) {
 			assert.equal(existsSync(join(target, file)), ['editor', 'pathview'].includes(profile), profile + '/' + file);
 		}
 	}
