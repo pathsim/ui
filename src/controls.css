@@ -38,9 +38,9 @@
 }
 
 .pill:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
-	background: var(--pill-fill);
+	background: var(--accent-bg);
 	border-color: var(--accent);
-	color: var(--pill-selected);
+	color: var(--link);
 }
 
 .pill:focus-visible {
