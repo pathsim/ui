@@ -8,7 +8,7 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 const design = ['LICENSE-MIT', 'tokens.css', 'navigation.css', 'theme.ts'];
 const editor = [...design, 'Icon.svelte', 'Tooltip.svelte'];
 const landing = [...editor, 'Header.svelte', 'themeStore.ts'];
-const site = [...landing, 'LICENSE-AGPL', 'site.css', 'CodeBlock.svelte', 'clipboard.ts', 'codemirror.ts', 'colors.ts'];
+const site = [...landing, 'LICENSE-AGPL', 'site.css', 'CodeBlock.svelte', 'clipboard.ts', 'codemirror.ts'];
 const profiles = {
 	design, editor, landing, site,
 	pathview: [...editor, 'docstringHtml.ts'],
@@ -31,7 +31,7 @@ const manifest = 'vendor.json';
 const files = profiles[profile];
 const revision = git('rev-parse', 'HEAD');
 const metadata = { source: 'https://github.com/pathsim/ui', revision, profile, files };
-const expected = new Map(files.map(name => [name, readFileSync(join(root, 'src', name), 'utf8')]));
+const expected = new Map(files.map(name => [name, readFileSync(join(root, 'src', name), 'utf8').replaceAll('\r\n', '\n')]));
 expected.set(manifest, JSON.stringify(metadata, null, 2) + '\n');
 
 const existing = existsSync(target) ? readdirSync(target) : [];
