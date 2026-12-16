@@ -46,7 +46,7 @@
 }
 
 .code-panel .panel-header { padding: var(--space-xs) var(--space-md); }
-.code-panel .panel-header .icon-btn {
+:is(.code-panel, .install-card) .panel-header .icon-btn {
 	height: var(--icon-xl);
 	width: var(--icon-xl);
 }
@@ -123,3 +123,24 @@ input, select, textarea {
 	box-shadow: 0 0 0 3px var(--accent-bg);
 }
 input::placeholder { color: var(--text-muted); }
+
+button.install-card {
+	width: 100%;
+	gap: var(--space-sm);
+	text-align: left;
+	font: 500 var(--font-base) var(--font-ui);
+	color: var(--text);
+	cursor: pointer;
+	padding: 0;
+	background: transparent;
+}
+
+.install-card > :is(.panel-header, .install-body) { width: 100%; }
+.install-body { display: flex; }
+.install-body code {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	font: 500 var(--font-base) var(--font-mono);
+	overflow-wrap: anywhere;
+}
