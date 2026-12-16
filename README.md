@@ -18,7 +18,7 @@ Commit the resulting directory with the site. Its `vendor.json` records the sour
 | `design` | CSS tokens, navigation and the framework-independent theme controller |
 | `editor` | Design files, Svelte icons and tooltips |
 | `pathview` | Editor files and docstring formatting |
-| `landing` | Editor files, header, quick links, copy button, content styles and theme store |
+| `landing` | Editor files, header, footer, quick links, installation card, copy button, content styles and theme store |
 | `site` | Landing files, site styles and Python code blocks |
 | `docs` | Site files and docstring formatting |
 
