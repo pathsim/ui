@@ -1,0 +1,9 @@
+{
+  "name": "@pathsim/ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types --test",
+    "vendor": "node vendor.js"
+  }
+}
