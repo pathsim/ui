@@ -16,13 +16,13 @@ Commit the resulting directory with the site. Its `vendor.json` records the sour
 | Profile | Contents |
 | --- | --- |
 | `design` | CSS tokens, navigation and the framework-independent theme controller |
-| `editor` | Design files, Svelte icons and tooltips |
+| `editor` | Design files, icons, tooltips, dialogs, confirmation store and context menu |
 | `pathview` | Editor files and docstring formatting |
-| `landing` | Editor files, header, footer, grouped sidebar, mobile drawer, quick links, installation card, copy button, content styles and theme store |
+| `landing` | Design files, icons, tooltips, header, footer, grouped sidebar, mobile drawer, quick links, installation card, copy button, content styles and theme store |
 | `site` | Landing files, site styles and Python code blocks |
 | `docs` | Site files and docstring formatting |
 
-Import `site.css` for the full site stylesheet or use `tokens.css`, `navigation.css` and `content.css` separately. Set `data-density="compact"` for editor controls. Mount one `Tooltip` per application. Code blocks use the consumer's CodeMirror 6 installation.
+Import `site.css` for the full site stylesheet or use `tokens.css`, `navigation.css` and `content.css` separately. Set `data-density="compact"` for editor controls. Editors import `dialogs.css` and mount one `ConfirmationModal`. Call `await confirmationStore.show({ title, message })` to get the user's choice. Inside a `DialogShell`, set `data-initial-focus` on the control that should receive focus when the dialog opens. Mount one `Tooltip` per application. Code blocks use the consumer's CodeMirror 6 installation.
 
 ## Licenses
 
