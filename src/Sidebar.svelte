@@ -9,7 +9,11 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
 
-	let { groups, label }: { groups: SidebarGroup[]; label: string } = $props();
+	let { groups, label, onNavigate }: {
+		groups: SidebarGroup[];
+		label: string;
+		onNavigate?: () => void;
+	} = $props();
 </script>
 
 <nav class="sidebar" aria-label={label}>
@@ -17,7 +21,7 @@
 		<div class="group">
 			{#if group.title}<h2>{group.title}</h2>{/if}
 			{#each group.items as item}
-				<a href={item.href} aria-current={item.current ? 'page' : undefined}>
+				<a href={item.href} aria-current={item.current ? 'page' : undefined} onclick={onNavigate}>
 					{#if item.icon}<Icon name={item.icon} />{/if}
 					<span>{item.label}</span>
 				</a>

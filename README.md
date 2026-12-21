@@ -2,6 +2,12 @@
 
 PathSim sites share CSS tokens, navigation, theme handling and Svelte 5 components. A site checks its copy into Git so its build can run independently.
 
+## Component catalog
+
+Run `npm ci` and `npm run dev` with Node.js 22.14 or later. The catalog imports the components from `src` directly. Use the header to change the theme and the Compact button to try the editor density.
+
+Run `npm run check` and `npm run build` to validate the catalog. For keyboard, focus and layout tests, install Chromium once with `npx playwright install chromium` and run `npm run test:browser`. Set `PLAYWRIGHT_CHANNEL=chrome` to use an installed Chrome instead. The catalog and its dependencies stay out of the vendored profiles.
+
 ## Updating a site
 
 Check out the desired revision of this repository. Run these commands from its root with Node.js 22 or later. The first command replaces the managed files in the consumer's `src/lib/ui`. The second checks their contents and revision without writing.
