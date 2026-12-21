@@ -1,4 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const feedback = readFileSync(new URL('../src/feedback.py', import.meta.url), 'utf8').trimEnd().replaceAll('\r\n', '\n');
 
 test.beforeEach(async ({ page }) => {
 	await page.goto('/');
@@ -73,6 +76,88 @@ test('compact controls and theme changes preserve the current example', async ({
 	await toggle.click();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 	await expect(page.getByRole('button', { name: 'Events', exact: true })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('only the most recent copy attempt controls the tooltip', async ({ page }) => {
+	await page.evaluate(() => {
+		window.writes = [];
+		Object.defineProperty(navigator, 'clipboard', {
+			value: { writeText: () => new Promise((resolve, reject) => window.writes.push({ resolve, reject })) }
+		});
+	});
+	const card = page.getByRole('button', { name: 'Copy pip command' });
+	await card.click();
+	await card.click();
+	await page.evaluate(() => window.writes[1].reject(new Error('Denied')));
+	await expect(page.getByRole('tooltip')).toHaveText('Copy failed');
+	await page.evaluate(() => window.writes[0].resolve());
+	await expect(card.locator('[aria-live]')).toHaveText('Copy failed');
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('tooltip')).toBeHidden();
+});
+
+test('the mobile drawer releases focus without scrolling the document', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 640 });
+	const menu = page.getByRole('button', { name: 'Menu', exact: true });
+	const drawer = page.getByRole('dialog', { name: 'PathSim UI' });
+	const main = page.getByRole('main');
+	await main.evaluate(node => { node.scrollTop = node.scrollHeight / 2; });
+	const offset = await main.evaluate(node => node.scrollTop);
+	expect(offset).toBeGreaterThan(0);
+	await menu.click();
+	await expect(drawer.getByRole('button', { name: 'Close menu' })).toBeFocused();
+	await page.keyboard.press('Escape');
+	await expect(menu).toBeFocused();
+	expect(await main.evaluate(node => node.scrollTop)).toBe(offset);
+	await menu.click();
+	await expect(drawer).toBeVisible();
+	await page.setViewportSize({ width: 1024, height: 768 });
+	await expect(drawer).toBeHidden();
+	await page.setViewportSize({ width: 390, height: 640 });
+	await expect(menu).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('package actions reveal the description and placeholders stay inert', async ({ page }) => {
+	const description = page.getByText('Build and simulate block diagrams.');
+	await expect(description).toBeHidden();
+	await page.getByRole('link', { name: 'PathSim Docs' }).focus();
+	await expect(description).toBeVisible();
+	const placeholder = page.getByText('Coming soon');
+	const style = () => placeholder.evaluate(node => {
+		const { borderColor, boxShadow } = getComputedStyle(node);
+		return { borderColor, boxShadow };
+	});
+	const idle = await style();
+	await placeholder.hover();
+	await placeholder.evaluate(node => Promise.all(node.getAnimations().map(anim => anim.finished)));
+	expect(await style()).toEqual(idle);
+});
+
+test('the example fits a narrow screen and copies without line numbers', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 800 });
+	const example = page.locator('#content pre');
+	expect(await example.locator('code').textContent()).toBe(feedback);
+	expect(await example.evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
+	await page.evaluate(() => {
+		Object.defineProperty(navigator, 'clipboard', {
+			value: { writeText: async text => { window.copied = text; } }
+		});
+	});
+	const copy = page.getByRole('button', { name: 'Copy code' });
+	await copy.first().click();
+	expect(await page.evaluate(() => window.copied)).toBe(feedback);
+
+	const cell = page.locator('#content .cm-content');
+	await cell.click();
+	await page.keyboard.press('Control+End');
+	await page.keyboard.type('2');
+	await page.keyboard.press('Control+Shift+Enter');
+	await expect(page.locator('#content output')).toHaveText('Run');
+	await page.keyboard.press('Control+Enter');
+	await expect(page.locator('#content output')).toHaveText('Run and advance');
+	await page.getByRole('button', { name: 'Toggle theme' }).click();
+	await copy.last().click();
+	expect(await page.evaluate(() => window.copied)).toBe('x = 12');
 });
 
 test('split pane resizing respects the keyboard step and bounds', async ({ page }) => {

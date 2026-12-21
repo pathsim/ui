@@ -19,16 +19,20 @@ node vendor.js ../docs docs --check
 
 Commit the resulting directory with the site. Its `vendor.json` records the source commit and profile. Change shared files here and run the site's checks after updating. Run `npm test` from a clean checkout to test the theme and vendor contracts.
 
+Run `node vendor.js ../docs docs --check-pin` to verify the site's current copy against its recorded commit. This uses local Git objects and reports a different HEAD separately. For revisions before `profiles.json`, only the consumer manifest identifies the files to check.
+
 | Profile | Contents |
 | --- | --- |
 | `design` | CSS tokens, navigation and the framework-independent theme controller |
 | `editor` | Design files, icons, tooltips, theme toggle, color picker, form fields, resizable panels, split pane, dialogs, confirmation store and context menu |
 | `pathview` | Editor files with docstring formatting in place of the split pane |
 | `landing` | Design files, icons, tooltips, header, footer, grouped sidebar, mobile drawer, quick links, installation card, copy button, content styles and theme store |
-| `site` | Landing files, site styles and Python code blocks |
-| `docs` | Site files and docstring formatting |
+| `site` | Landing files, site styles, package cards, static Python code blocks and the feedback example |
+| `docs` | Site files, the notebook editor and docstring formatting |
 
-Import `site.css` for the full site stylesheet or use `tokens.css`, `navigation.css` and `content.css` separately. Set `data-density="compact"` for editor controls. Editors import `editor.css` and mount one `ConfirmationModal`. Call `await confirmationStore.show({ title, message })` to get the user's choice. Inside a `DialogShell`, set `data-initial-focus` on the control that should receive focus when the dialog opens. Mount one `Tooltip` per application. Code blocks use the consumer's CodeMirror 6 installation.
+Import `site.css` for the full site stylesheet or use `tokens.css`, `navigation.css` and `content.css` separately. Set `data-density="compact"` for editor controls. Editors import `editor.css` and mount one `ConfirmationModal`. Call `await confirmationStore.show({ title, message })` to get the user's choice. Inside a `DialogShell`, set `data-initial-focus` on the control that should receive focus when the dialog opens. Mount one `Tooltip` per application.
+
+`CodeBlock` renders highlighted Python during prerendering using `@lezer/python` and `@lezer/highlight`. Only `NotebookCode` needs CodeMirror 6. With PathSim installed, run `python test/feedback.py` to check the shared example against the analytic solution.
 
 ## Controls
 

@@ -28,6 +28,8 @@
 	--syntax-number: #4db6ac;
 	--syntax-string: #81c784;
 	--syntax-invalid: #923d9b;
+	--syntax-invalid-text: white;
+	--syntax-active-line: rgba(255, 255, 255, 0.02);
 	--text-disabled: #505060;
 
 	/* ===== BORDERS (2-tier) ===== */
@@ -132,6 +134,7 @@
 	--syntax-type: #884800;
 	--syntax-number: #006b63;
 	--syntax-string: #28652e;
+	--syntax-active-line: rgba(0, 0, 0, 0.03);
 	--text-disabled: #909098;
 
 	--grid-dot: #d8d8e0;

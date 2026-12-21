@@ -135,11 +135,6 @@ button.primary:hover {
 	color: var(--text-muted);
 }
 
-.placeholder-tile:hover {
-	border-color: var(--border);
-	box-shadow: none;
-}
-
 /* Install cards - copyable installation commands */
 .install-grid {
 	display: grid;
@@ -151,17 +146,8 @@ button.primary:hover {
 	padding: 0;
 }
 
-.code-panel .panel-body .loading {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: var(--space-lg);
-	color: var(--text-muted);
-	font-size: var(--font-base);
-}
-
-/* Editor adjusts to content with max ~20 lines before scrolling */
-.code-panel .cm-editor {
+/* Keep long examples and source listings inside the code panel. */
+.code-panel .cm-editor, .code-panel pre {
 	height: auto;
 	max-height: 480px; /* ~20 lines at 24px line height */
 }
@@ -273,89 +259,6 @@ button.primary:hover {
 	font-size: var(--font-md);
 	color: var(--text-muted);
 	margin-bottom: var(--space-xl);
-}
-
-/* CodeMirror styling */
-.cm-editor {
-	height: 100%;
-	font-size: var(--font-base);
-	background: var(--surface);
-	border-radius: var(--radius-md);
-}
-
-.cm-scroller {
-	font-family: var(--font-mono) !important;
-	font-weight: 500;
-}
-
-.cm-content {
-	padding: 8px 0;
-	caret-color: var(--accent);
-	font-family: var(--font-mono) !important;
-}
-
-.cm-line {
-	font-family: var(--font-mono) !important;
-}
-
-.cm-cursor {
-	border-left-color: var(--accent) !important;
-	border-left-width: 2px !important;
-}
-
-.cm-gutters {
-	background: var(--surface) !important;
-	border-right: 1px solid var(--border) !important;
-	color: var(--text-muted) !important;
-}
-
-.cm-lineNumbers .cm-gutterElement {
-	padding: 0 8px 0 12px;
-}
-
-.cm-activeLineGutter {
-	background: transparent !important;
-	color: var(--text-muted) !important;
-}
-
-.cm-activeLine {
-	background: rgba(255, 255, 255, 0.02) !important;
-}
-
-.cm-selectionBackground {
-	background: var(--accent-bg) !important;
-}
-
-.cm-focused .cm-selectionBackground {
-	background: var(--accent-bg) !important;
-}
-
-/* Light theme CodeMirror */
-[data-theme='light'] .cm-editor {
-	background-color: var(--surface);
-}
-
-[data-theme='light'] .cm-gutters {
-	background-color: var(--surface) !important;
-	border-right: 1px solid var(--border) !important;
-	color: var(--text-muted) !important;
-}
-
-[data-theme='light'] .cm-activeLineGutter {
-	background-color: transparent !important;
-	color: var(--text-muted) !important;
-}
-
-[data-theme='light'] .cm-activeLine {
-	background-color: rgba(0, 0, 0, 0.03) !important;
-}
-
-[data-theme='light'] .cm-selectionBackground {
-	background: var(--accent-bg) !important;
-}
-
-[data-theme='light'] .cm-focused .cm-selectionBackground {
-	background: var(--accent-bg) !important;
 }
 
 /* ============================================
