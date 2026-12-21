@@ -1,0 +1,20 @@
+{
+  "design": ["LICENSE-MIT", "tokens.css", "navigation.css", "theme.ts"],
+  "_controls": ["@design", "Icon.svelte", "Tooltip.svelte", "ThemeToggle.svelte", "controls.css"],
+  "_panels": [
+    "@_controls", "buttons.css", "ColorPicker.svelte", "panels.ts", "ResizeHandle.svelte",
+    "ResizablePanel.svelte", "editor.css", "FormField.svelte", "dialogs.css", "overlay.ts",
+    "DialogShell.svelte", "ContextMenu.svelte", "ConfirmationModal.svelte", "confirmation.ts"
+  ],
+  "editor": ["@_panels", "SplitPane.svelte"],
+  "pathview": ["@_panels", "docstringHtml.ts"],
+  "landing": [
+    "@_controls", "Header.svelte", "Footer.svelte", "Sidebar.svelte", "Drawer.svelte",
+    "themeStore.ts", "ActionLinks.svelte", "CopyButton.svelte", "InstallCard.svelte", "content.css"
+  ],
+  "site": [
+    "@landing", "buttons.css", "LICENSE-AGPL", "site.css", "CodeBlock.svelte", "CodePanel.svelte",
+    "python.ts", "feedback.py"
+  ],
+  "docs": ["@site", "NotebookCode.svelte", "codemirror.ts", "docstringHtml.ts"]
+}
