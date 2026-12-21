@@ -10,21 +10,30 @@
 		children?: Snippet<[boolean]>;
 	} = $props();
 	let feedback = $state('');
+	let attempt = 0;
 	let reset: ReturnType<typeof setTimeout>;
 	const feedbackDuration = 2000;
 
 	async function copy() {
+		const current = ++attempt;
+		clearTimeout(reset);
+		feedback = '';
+		let message: string;
 		try {
 			await navigator.clipboard.writeText(read());
-			feedback = 'Copied!';
+			message = 'Copied!';
 		} catch {
-			feedback = 'Copy failed';
+			message = 'Copy failed';
 		}
-		clearTimeout(reset);
+		if (current !== attempt) return;
+		feedback = message;
 		reset = setTimeout(() => feedback = '', feedbackDuration);
 	}
 
-	onDestroy(() => clearTimeout(reset));
+	onDestroy(() => {
+		attempt++;
+		clearTimeout(reset);
+	});
 </script>
 
 <button type="button" class={children ? 'install-card tile elevated' : 'icon-btn'} class:copied={feedback === 'Copied!'}

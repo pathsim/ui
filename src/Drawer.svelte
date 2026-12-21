@@ -1,10 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
 	import Icon from './Icon.svelte';
 
 	let { title, onClose, children }: { title: string; onClose: () => void; children: Snippet } = $props();
 	let dialog: HTMLDialogElement;
+	const desktop = new MediaQuery('(min-width: 769px)');
+
+	$effect(() => {
+		if (desktop.current) dialog.close();
+	});
 
 	onMount(() => {
 		dialog.showModal();

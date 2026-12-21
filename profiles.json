@@ -14,7 +14,7 @@
   ],
   "site": [
     "@landing", "buttons.css", "LICENSE-AGPL", "site.css", "CodeBlock.svelte", "CodePanel.svelte",
-    "python.ts", "feedback.py"
+    "python.ts", "feedback.py", "PackageCard.svelte"
   ],
   "docs": ["@site", "NotebookCode.svelte", "codemirror.ts", "docstringHtml.ts"]
 }

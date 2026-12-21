@@ -29,7 +29,7 @@ test('a pinned copy detects drift and profile changes remove only managed files'
 		}
 		assert.ok(existsSync(join(target, 'ThemeToggle.svelte')));
 		assert.ok(!existsSync(join(target, 'clipboard.ts')));
-		for (const file of ['CodeBlock.svelte', 'CodePanel.svelte', 'python.ts', 'feedback.py']) {
+		for (const file of ['CodeBlock.svelte', 'CodePanel.svelte', 'python.ts', 'feedback.py', 'PackageCard.svelte']) {
 			assert.equal(existsSync(join(target, file)), ['site', 'docs'].includes(profile), profile + '/' + file);
 		}
 		for (const file of ['NotebookCode.svelte', 'codemirror.ts']) {
