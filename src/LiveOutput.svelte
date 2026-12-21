@@ -58,7 +58,7 @@
 			</div>
 		</div>
 		<div class="panel-body">
-			<pre class="error-message">{error.message}</pre>
+			<pre class="output-text error-message" role="alert">{error.message}</pre>
 		</div>
 	</div>
 {/if}
@@ -142,7 +142,7 @@
 		font-family: var(--font-ui);
 		font-size: var(--font-base);
 		font-weight: 600;
-		letter-spacing: 0.05em;
+		letter-spacing: var(--header-tracking);
 		text-transform: none;
 		color: var(--text-muted);
 	}
