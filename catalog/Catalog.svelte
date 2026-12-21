@@ -8,7 +8,7 @@
 	import Tooltip, { tooltip } from '../src/Tooltip.svelte';
 	import InstallCard from '../src/InstallCard.svelte';
 	import PackageCard from '../src/PackageCard.svelte';
-	import CodeBlock from '../src/CodeBlock.svelte';
+	import PythonCell from '../src/PythonCell.svelte';
 	import NotebookCode from '../src/NotebookCode.svelte';
 	import feedback from '../src/feedback.py?raw';
 	import EditorSamples from './EditorSamples.svelte';
@@ -97,7 +97,8 @@
 				<InstallCard name="pip" command="pip install pathsim" />
 				<InstallCard name="conda" command="conda install -c conda-forge pathsim" />
 			</div>
-			<CodeBlock title="Example" code={feedback.trimEnd()} />
+			<PythonCell title="Example" code={feedback.trimEnd()} deferEditor
+				environment={{ packages: [{ pip: 'pathsim', import: 'pathsim', pre: false }], assetOrigin: 'https://docs.pathsim.org' }} />
 			<NotebookCode title="Notebook cell" code={'x = 1'}
 				onrun={() => cellAction = 'Run'} onrunadvance={() => cellAction = 'Run and advance'} />
 			{#if cellAction}<output>{cellAction}</output>{/if}

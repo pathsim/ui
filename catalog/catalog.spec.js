@@ -135,7 +135,7 @@ test('package actions reveal the description and placeholders stay inert', async
 
 test('the example fits a narrow screen and copies without line numbers', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 800 });
-	const example = page.locator('#content pre');
+	const example = page.locator('#content .notebook-cell pre');
 	expect(await example.locator('code').textContent()).toBe(feedback);
 	expect(await example.evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
 	await page.evaluate(() => {
@@ -168,4 +168,41 @@ test('split pane resizing respects the keyboard step and bounds', async ({ page 
 	await expect(handle).toHaveAttribute('aria-valuenow', String(start + 10));
 	await page.keyboard.press('Home');
 	await expect(handle).toHaveAttribute('aria-valuenow', await handle.getAttribute('aria-valuemin'));
+});
+
+test('the runnable example retries initialization and uses the edited source', async ({ page }) => {
+	await page.evaluate(() => {
+		window.started = 0;
+		window.Worker = class {
+			constructor() { window.started++; }
+			terminate() {}
+			postMessage(message) {
+				const send = data => queueMicrotask(() => this.onmessage({ data }));
+				if (message.type === 'init') {
+					if (window.started === 1) send({ type: 'error', fatal: true, error: 'Offline' });
+					else send({ type: 'ready' });
+				} else if (message.type === 'exec') {
+					send({ type: 'stdout', text: message.code });
+					send({ type: 'result' });
+				}
+			}
+		};
+	});
+	const cell = page.locator('#content .notebook-cell');
+	const run = cell.getByRole('button', { name: 'Run cell' });
+	await cell.getByRole('button', { name: 'Edit code' }).click();
+	await expect(cell.locator('.cm-content')).toBeFocused();
+	await page.keyboard.press('Control+a');
+	await page.keyboard.type('print(42)');
+	expect(await page.evaluate(() => window.started)).toBe(0);
+	await run.click();
+	await expect(cell.locator('.error-message')).toHaveText('Offline');
+	await run.click();
+	await expect(cell.locator('.output-text')).toHaveText('print(42)');
+	await cell.getByRole('button', { name: 'Clear' }).click();
+	await expect(cell.locator('.output-text')).toHaveCount(0);
+	await cell.locator('.cm-content').focus();
+	await page.keyboard.press('Control+Enter');
+	await expect(cell.locator('.output-text')).toHaveText('print(42)');
+	expect(await page.evaluate(() => window.started)).toBe(2);
 });

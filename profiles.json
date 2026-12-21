@@ -13,8 +13,12 @@
     "themeStore.ts", "ActionLinks.svelte", "CopyButton.svelte", "InstallCard.svelte", "content.css"
   ],
   "site": [
-    "@landing", "buttons.css", "LICENSE-AGPL", "site.css", "CodeBlock.svelte", "CodePanel.svelte",
+    "@landing", "buttons.css", "LICENSE-AGPL", "site.css", "CodeBlock.svelte", "CodeListing.svelte", "CodePanel.svelte",
     "python.ts", "feedback.py", "PackageCard.svelte"
   ],
-  "docs": ["@site", "NotebookCode.svelte", "codemirror.ts", "docstringHtml.ts"]
+  "notebook": [
+    "@site", "NotebookCode.svelte", "codemirror.ts", "PythonCell.svelte", "LiveOutput.svelte",
+    "pythonRuntime.ts", "pythonWorker.ts", "pythonTypes.ts", "pyodideConfig.ts"
+  ],
+  "docs": ["@notebook", "docstringHtml.ts"]
 }
