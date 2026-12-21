@@ -28,7 +28,8 @@ Run `node vendor.js ../docs docs --check-pin` to verify the site's current copy 
 | `pathview` | Editor files with docstring formatting in place of the split pane |
 | `landing` | Design files, icons, tooltips, header, footer, grouped sidebar, mobile drawer, quick links, installation card, copy button, content styles and theme store |
 | `site` | Landing files, site styles, package cards, static Python code blocks and the feedback example |
-| `docs` | Site files, the notebook editor and docstring formatting |
+| `notebook` | Site files, editable Python cells, the Pyodide worker and live output |
+| `docs` | Notebook files and docstring formatting |
 
 Import `site.css` for the full site stylesheet or use `tokens.css`, `navigation.css` and `content.css` separately. Set `data-density="compact"` for editor controls. Editors import `editor.css` and mount one `ConfirmationModal`. Call `await confirmationStore.show({ title, message })` to get the user's choice. Inside a `DialogShell`, set `data-initial-focus` on the control that should receive focus when the dialog opens. Mount one `Tooltip` per application.
 

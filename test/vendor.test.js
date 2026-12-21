@@ -18,7 +18,7 @@ test('a pinned copy detects drift and profile changes remove only managed files'
 	vendor('docs', '--check');
 	writeFileSync(join(target, 'tokens.css'), 'modified');
 	assert.throws(() => vendor('docs', '--check'), /Outdated UI files/);
-	for (const profile of ['editor', 'pathview', 'landing', 'site', 'docs']) {
+	for (const profile of ['editor', 'pathview', 'landing', 'site', 'notebook', 'docs']) {
 		vendor(profile);
 		vendor(profile, '--check');
 		for (const sheet of readdirSync(target).filter(file => file.endsWith('.css'))) {
@@ -29,11 +29,11 @@ test('a pinned copy detects drift and profile changes remove only managed files'
 		}
 		assert.ok(existsSync(join(target, 'ThemeToggle.svelte')));
 		assert.ok(!existsSync(join(target, 'clipboard.ts')));
-		for (const file of ['CodeBlock.svelte', 'CodePanel.svelte', 'python.ts', 'feedback.py', 'PackageCard.svelte']) {
-			assert.equal(existsSync(join(target, file)), ['site', 'docs'].includes(profile), profile + '/' + file);
+		for (const file of ['CodeBlock.svelte', 'CodeListing.svelte', 'CodePanel.svelte', 'python.ts', 'feedback.py', 'PackageCard.svelte']) {
+			assert.equal(existsSync(join(target, file)), ['site', 'notebook', 'docs'].includes(profile), profile + '/' + file);
 		}
-		for (const file of ['NotebookCode.svelte', 'codemirror.ts']) {
-			assert.equal(existsSync(join(target, file)), profile === 'docs', profile + '/' + file);
+		for (const file of ['NotebookCode.svelte', 'codemirror.ts', 'PythonCell.svelte', 'LiveOutput.svelte', 'pythonRuntime.ts', 'pythonWorker.ts', 'pythonTypes.ts', 'pyodideConfig.ts']) {
+			assert.equal(existsSync(join(target, file)), ['notebook', 'docs'].includes(profile), profile + '/' + file);
 		}
 		assert.equal(existsSync(join(target, 'SplitPane.svelte')), profile === 'editor');
 		for (const file of ['ColorPicker.svelte', 'panels.ts', 'ResizeHandle.svelte', 'ResizablePanel.svelte',
