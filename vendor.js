@@ -7,9 +7,9 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 const design = ['LICENSE-MIT', 'tokens.css', 'navigation.css', 'theme.ts'];
 const controls = [...design, 'Icon.svelte', 'Tooltip.svelte', 'ThemeToggle.svelte', 'controls.css'];
-const panels = [...controls, 'ColorPicker.svelte', 'panels.ts', 'ResizeHandle.svelte', 'ResizablePanel.svelte', 'editor.css', 'FormField.svelte', 'dialogs.css', 'overlay.ts', 'DialogShell.svelte', 'ContextMenu.svelte', 'ConfirmationModal.svelte', 'confirmation.ts'];
+const panels = [...controls, 'buttons.css', 'ColorPicker.svelte', 'panels.ts', 'ResizeHandle.svelte', 'ResizablePanel.svelte', 'editor.css', 'FormField.svelte', 'dialogs.css', 'overlay.ts', 'DialogShell.svelte', 'ContextMenu.svelte', 'ConfirmationModal.svelte', 'confirmation.ts'];
 const landing = [...controls, 'Header.svelte', 'Footer.svelte', 'Sidebar.svelte', 'Drawer.svelte', 'themeStore.ts', 'ActionLinks.svelte', 'CopyButton.svelte', 'InstallCard.svelte', 'content.css'];
-const site = [...landing, 'LICENSE-AGPL', 'site.css', 'CodeBlock.svelte', 'codemirror.ts'];
+const site = [...landing, 'buttons.css', 'LICENSE-AGPL', 'site.css', 'CodeBlock.svelte', 'codemirror.ts'];
 const profiles = {
 	design, landing, site,
 	editor: [...panels, 'SplitPane.svelte'],
