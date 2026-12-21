@@ -135,11 +135,6 @@ button.primary:hover {
 	color: var(--text-muted);
 }
 
-.placeholder-tile:hover {
-	border-color: var(--border);
-	box-shadow: none;
-}
-
 /* Install cards - copyable installation commands */
 .install-grid {
 	display: grid;

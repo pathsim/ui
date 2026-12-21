@@ -7,9 +7,11 @@
 	import Icon from '../src/Icon.svelte';
 	import Tooltip, { tooltip } from '../src/Tooltip.svelte';
 	import InstallCard from '../src/InstallCard.svelte';
+	import PackageCard from '../src/PackageCard.svelte';
 	import CodeBlock from '../src/CodeBlock.svelte';
+	import NotebookCode from '../src/NotebookCode.svelte';
+	import feedback from '../src/feedback.py?raw';
 	import EditorSamples from './EditorSamples.svelte';
-	import { MediaQuery } from 'svelte/reactivity';
 
 	const sections = [
 		{ href: '#controls', label: 'Controls', icon: 'settings' },
@@ -25,9 +27,9 @@
 		{ href: 'https://github.com/pathsim/ui', label: 'GitHub', icon: 'github' }
 	];
 	let lastAction = $state('');
+	let cellAction = $state('');
 	let filter = $state('All');
 	let drawer = $state(false);
-	const mobile = new MediaQuery('(max-width: 768px)');
 	let compact = $state(false);
 	let current = $state(location.hash || sections[0].href);
 	const groups = $derived([{
@@ -45,9 +47,6 @@
 		else delete document.documentElement.dataset.density;
 	}
 
-	$effect(() => {
-		if (!mobile.current) drawer = false;
-	});
 </script>
 
 <svelte:window onhashchange={navigate} />
@@ -98,11 +97,23 @@
 				<InstallCard name="pip" command="pip install pathsim" />
 				<InstallCard name="conda" command="conda install -c conda-forge pathsim" />
 			</div>
-			<CodeBlock title="Python" code={'from pathsim.blocks import Integrator\n\nx = Integrator(1.0)'} />
+			<CodeBlock title="Example" code={feedback.trimEnd()} />
+			<NotebookCode title="Notebook cell" code={'x = 1'}
+				onrun={() => cellAction = 'Run'} onrunadvance={() => cellAction = 'Run and advance'} />
+			{#if cellAction}<output>{cellAction}</output>{/if}
 		</section>
 		<section id="links">
 			<h2 class="section-heading">Navigation</h2>
 			<ActionLinks {links} />
+			<div class="tile-grid cols-2">
+				<PackageCard pkg={{
+					name: 'PathSim', shortName: 'pathsim', description: 'Build and simulate block diagrams.',
+					docs: links[1].href, github: 'https://github.com/pathsim/pathsim'
+				}}>
+					<a class="panel-body" href="#content">Installation and code</a>
+				</PackageCard>
+				<div class="tile placeholder-tile panel-body">Coming soon</div>
+			</div>
 		</section>
 		<Footer {links} note="PathSim UI" />
 	</main>

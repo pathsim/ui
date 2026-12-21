@@ -36,7 +36,7 @@
 				{/if}
 			{/each}
 		</div>
-		<div class="description">{pkg.description}</div>
+		<div class="description"><span>{pkg.description}</span></div>
 	</div>
 	{@render children()}
 </div>
@@ -56,16 +56,30 @@
 	}
 
 	.description {
+		display: grid;
+		grid-template-rows: 0fr;
 		flex-basis: 100%;
 		font-size: var(--font-base);
 		font-weight: 400;
 		text-transform: none;
 		letter-spacing: normal;
-		display: none;
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	.description span { overflow: hidden; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.description {
+			transition: grid-template-rows var(--transition-fast), opacity var(--transition-fast),
+				margin var(--transition-fast), visibility var(--transition-fast);
+		}
 	}
 
 	.package-card:is(:hover, :focus-within) .description {
-		display: block;
+		grid-template-rows: 1fr;
+		visibility: visible;
+		opacity: 1;
 		margin-top: var(--space-xs);
 	}
 </style>
